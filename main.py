@@ -4,6 +4,7 @@ import sys
 from config import ANCHO, ALTO, FPS, TITULO_VENTANA, ROSA_FONDO
 from petalos import crear_petalos
 from interfaz import InterfazInvitacion
+from decoracion import dibujar_ramas_sakura
 
 def main():
     pygame.init()
@@ -11,7 +12,6 @@ def main():
     pygame.display.set_caption(TITULO_VENTANA)
     reloj = pygame.time.Clock()
 
-    # Instanciamos los módulos
     interfaz = InterfazInvitacion()
     petalos = crear_petalos(45)
 
@@ -23,6 +23,7 @@ def main():
 
         pantalla.fill(ROSA_FONDO)
         interfaz.dibujar(pantalla)
+        dibujar_ramas_sakura(pantalla)
 
         for petalo in petalos:
             petalo.mover()
